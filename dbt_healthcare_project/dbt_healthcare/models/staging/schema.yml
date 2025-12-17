@@ -1,0 +1,21 @@
+
+version: 2
+
+models:
+  - name: stg_patient_hiv_monitoring
+    description: "This houses hiv patient data including test offered and results"
+    columns:
+      - name: patient_id
+        description: "The primary key for this table"
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_patient_lab_tests
+    description: "This contains all the different kind of tests offered to hiv patients"
+    columns:
+      - name: patient_id
+        description: "The primary key for this table"
+        data_tests:
+          #- unique
+          - not_null

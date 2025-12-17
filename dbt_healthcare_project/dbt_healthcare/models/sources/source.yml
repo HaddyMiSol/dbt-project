@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw_source 
+    database: healthcare_db
+    schema: raw
+
+    tables:
+      - name: patient_hiv_monitoring
+      - name: patient_lab_tests
+      - name: health_json_data

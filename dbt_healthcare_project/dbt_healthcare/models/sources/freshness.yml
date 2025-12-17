@@ -1,0 +1,23 @@
+version: 2
+sources:
+  - name: raw_sources 
+    database: healthcare_db
+    schema: raw
+    
+    
+    config: 
+      freshness: 
+        warn_after: {count: 50, period: minute}
+        error_after: {count: 1, period: day}
+        filter: datediff('minute', created_at, current_timestamp) > 10
+
+    
+    loaded_at_field: "convert_timezone('Africa/Lagos', 'UTC', created_at)" 
+
+    tables:
+      - name: freshness_table
+        description: "for freshness"
+        columns:
+          - name: id
+          - name: name
+          - name: created_at

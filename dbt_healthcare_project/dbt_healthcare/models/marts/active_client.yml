@@ -1,0 +1,22 @@
+
+version: 2
+
+models:
+  - name: Active_client
+    description: '{{ doc("table_info") }}'
+    columns:
+      - name: patient_id
+        description: '{{ doc("patient_id") }}'
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: current_art_status
+        description: '{{ doc("current_art_status") }}'
+        data_test:
+          - not_null
+          - check_inactive #custom test
+
+      - name: client_verification_outcome
+        description: '{{ doc("client_verification_outcome") }}'
+        
