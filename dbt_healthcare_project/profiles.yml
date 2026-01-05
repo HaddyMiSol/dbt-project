@@ -1,27 +1,24 @@
 dbt_healthcare:
+  target: dev
   outputs:
     dev:
-      account: 0000000 #placeholder
-      database: healthcare_db
-      password: Ibilola #placeholder
-      role: ACCOUNTADMIN
-      schema: analytics
-      threads: 1
       type: snowflake
-      user: Hadda
-      warehouse: COMPUTE_WH
-  target: dev
-healthcare:
-  outputs:
-    dev:
       account: 0000000 #placeholder
-      client_session_keep_alive: false
-      database: healthcare_db
-      password: Ibilola #placeholder
-      role: ACCOUNTADMIN
-      schema: analytics
-      threads: 1
-      type: snowflake
       user: Hadda
+      password: "{{ env_var('DBT_SNOWFLAKE_PASSWORD') }}" 
+      role: ACCOUNTADMIN
+      database: healthcare_db
+      schema: analytics
       warehouse: COMPUTE_WH
-  target: dev
+      threads: 1
+
+    prod:
+      type: snowflake
+      account: 0000000 #placeholder
+      user: Hadda
+      password: "{{ env_var('DBT_SNOWFLAKE_PASSWORD') }}" 
+      role: ACCOUNTADMIN
+      database: healthcheck_db
+      schema: analytics
+      warehouse: COMPUTE_WH
+      threads: 1
